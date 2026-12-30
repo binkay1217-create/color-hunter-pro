@@ -171,9 +171,9 @@ export class GameScreen {
         </header>
 
         <main class="game__board-area">
+          <div class="game__flash" data-hud="flash" role="status" aria-live="polite" hidden></div>
           <div class="board-wrap" data-hud="boardWrap">
             <canvas class="board-canvas" data-hud="canvas" role="img" aria-label="找色差棋盘"></canvas>
-            <div class="game__flash" data-hud="flash" hidden></div>
             <div class="board-overlay board-overlay--countdown" data-hud="countdown" hidden>
               <span class="countdown__eyebrow" data-hud="cdEyebrow">GET READY</span>
               <div class="countdown__num" data-hud="cdNum">3</div>

@@ -43,7 +43,11 @@ export class BrowserAdapter extends PlatformAdapter {
     if (!canShare) return { method: 'unsupported' };
 
     try {
-      await nav.share({ files: [file], title: meta.title, text: meta.text });
+      // 某些 WebView 暴露了 navigator.share 却永远不会 resolve/reject：
+      // 用超时兜底，避免分享按钮永久卡在“生成中”。
+      const timeout = new Promise((resolve) => setTimeout(() => resolve({ __shareTimeout: true }), 20000));
+      const outcome = await Promise.race([nav.share({ files: [file], title: meta.title, text: meta.text }), timeout]);
+      if (outcome && outcome.__shareTimeout) return { method: 'cancelled', error: 'timeout' };
       return { method: 'system' };
     } catch (err) {
       if (err && (err.name === 'AbortError' || /abort|cancel/i.test(String(err.message || '')))) {

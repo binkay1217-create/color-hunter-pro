@@ -9,8 +9,8 @@ import { formatNumber, formatScore } from '../../utils/format.js';
 function modeBestLabel(app, mode) {
   const record = app.progress.getModeRecord(mode.id);
   if (!record || !record.games) return '尚未挑战';
-  if (mode.id === 'timeAttack') return `最高 ${formatScore(record.bestScore)} 分`;
-  return `最高 第 ${record.bestLevel} 关`;
+  if (mode.id === 'timeAttack') return record.bestScore > 0 ? `最高 ${formatScore(record.bestScore)} 分` : '尚未得分';
+  return record.bestLevel > 0 ? `最高 第 ${record.bestLevel} 关` : '尚未过关';
 }
 
 export class HomeScreen {
@@ -153,7 +153,7 @@ export class HomeScreen {
           </button>
           <button type="button" class="quick-card" data-action="settings">
             <span class="quick-card__icon">${icon('settings', { size: 18 })}</span>
-            <span class="quick-card__text"><strong>设置</strong><small>音效 · 主题 · 数据</small></span>
+            <span class="quick-card__text"><strong>设置</strong><small>音效 · 主题</small></span>
             ${icon('chevronRight', { size: 16 })}
           </button>
         </section>

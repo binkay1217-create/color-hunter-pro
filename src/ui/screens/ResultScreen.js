@@ -48,12 +48,8 @@ export class ResultScreen {
       } else if (action === 'share') this._handleShare(target);
     });
 
-    // 成就解锁提示（结算页展示 + Toast）
-    const unlocked = result.progress?.unlocked;
-    if (unlocked?.length) {
-      this._timers.push(setTimeout(() => this.app.notifyUnlocked(unlocked), 380));
-    }
-
+    // 新解锁成就在页面下方的“新解锁成就”区域完整展示；
+    // 结算页不再弹出 Toast，避免遮挡标题和关键成绩信息。
     this._animateScore();
   }
 

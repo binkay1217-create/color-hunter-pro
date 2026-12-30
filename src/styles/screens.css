@@ -958,7 +958,6 @@
   width: min(100%, 56vh, 540px);
   width: min(100%, 56dvh, 540px);
   aspect-ratio: 1 / 1;
-  max-height: 100%;
 }
 
 .board-canvas {
@@ -1051,9 +1050,9 @@
 
 .game__flash {
   position: absolute;
-  top: 12px;
+  top: 2px;
   left: 50%;
-  z-index: 4;
+  z-index: 8;
   transform: translateX(-50%);
   padding: 6px 13px;
   border-radius: 999px;
@@ -1133,6 +1132,44 @@
   }
   .game__hint {
     font-size: 11.5px;
+  }
+}
+
+/* 超矮屏幕（如手机横屏）：进一步压缩 HUD，让棋盘完整可见 */
+@media (max-height: 520px) {
+  .game__hud {
+    gap: 4px;
+    padding: 6px 10px 7px;
+    border-radius: 16px;
+  }
+  .game__hud-row {
+    min-height: 30px;
+  }
+  .game__hud-row--status {
+    min-height: 26px;
+  }
+  .game__back {
+    width: 34px;
+    height: 34px;
+  }
+  .game__score strong {
+    font-size: 18px;
+  }
+  .game__level strong {
+    font-size: 17px;
+  }
+  .game__board-area {
+    padding: 4px 0;
+  }
+  .board-wrap {
+    width: min(100%, 48dvh, 540px);
+  }
+  .game__foot {
+    min-height: 0;
+  }
+  .game__hint,
+  .game__foot-meta {
+    display: none;
   }
 }
 

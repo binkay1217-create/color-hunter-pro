@@ -173,7 +173,10 @@ export class BoardRenderer {
 
   setBoard(board, { animate = true, now = performance.now() } = {}) {
     this.board = board;
+    // 新题目出现时清空上一题的全部反馈层，避免飘字/粒子遮挡新方块影响辨色
     this.effects = [];
+    this.particles = [];
+    this.floats = [];
     this.shake = null;
     if (!this.layout) this.resize();
     this._computeLayout();

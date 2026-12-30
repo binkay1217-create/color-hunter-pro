@@ -55,6 +55,12 @@ export class ProgressService {
    */
   recordGame(session) {
     if (!session || !session.modeId) throw new Error('ProgressService.recordGame: invalid session');
+    const isDaily = session.modeId === MODE_IDS.DAILY;
+    const isPlayable = PLAYABLE_RECORD_KEYS.includes(session.modeId);
+    // 先校验再写入，避免非法入参污染累计数据
+    if (!isDaily && !isPlayable) throw new Error(`ProgressService.recordGame: unknown mode ${session.modeId}`);
+    if (isDaily && !session.dateKey) throw new Error('ProgressService.recordGame: daily session requires dateKey');
+
     const data = this.data;
     const now = this._now();
     const rankBefore = this.getRank();
@@ -72,9 +78,8 @@ export class ProgressService {
 
     let dailyBest = null;
 
-    if (session.modeId === MODE_IDS.DAILY) {
+    if (isDaily) {
       const dateKey = session.dateKey;
-      if (!dateKey) throw new Error('ProgressService.recordGame: daily session requires dateKey');
       const prev = data.daily[dateKey] ?? createEmptyDailyEntry();
       const entry = { ...prev, attempts: prev.attempts + 1, lastPlayedAt: now };
 
@@ -82,8 +87,9 @@ export class ProgressService {
         newRecords.daily = true;
         newRecords.score = true;
         entry.bestScore = session.score;
-        entry.bestLevel = session.levelsCleared;
-        entry.bestCombo = session.bestCombo;
+        // 最佳关卡/连击与最佳分数相互独立，只增不减
+        entry.bestLevel = Math.max(prev.bestLevel, session.levelsCleared);
+        entry.bestCombo = Math.max(prev.bestCombo, session.bestCombo);
         entry.correct = session.correct;
         entry.wrong = session.wrong;
         entry.bestAvgReactionMs = session.avgReactionMs;
@@ -92,10 +98,12 @@ export class ProgressService {
         entry.bestLevel = Math.max(prev.bestLevel, session.levelsCleared);
         entry.bestCombo = Math.max(prev.bestCombo, session.bestCombo);
       }
+      if (session.levelsCleared > prev.bestLevel) newRecords.level = true;
+      if (session.bestCombo > prev.bestCombo) newRecords.combo = true;
       entry.cleared = prev.cleared || Boolean(session.cleared);
       data.daily[dateKey] = entry;
       dailyBest = entry;
-    } else if (PLAYABLE_RECORD_KEYS.includes(session.modeId)) {
+    } else {
       const record = data.records[session.modeId];
       record.games += 1;
       record.totalCorrect += session.correct;
@@ -119,8 +127,6 @@ export class ProgressService {
           record.bestAvgReactionMs = session.avgReactionMs;
         }
       }
-    } else {
-      throw new Error(`ProgressService.recordGame: unknown mode ${session.modeId}`);
     }
 
     // 成就判定（必须在数据合并之后，使用最新的 records / totals）
