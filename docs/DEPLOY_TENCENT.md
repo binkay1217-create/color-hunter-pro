@@ -130,7 +130,7 @@ npm run deploy:tcb -- -e <环境ID>
 ## 方案 C：EdgeOne Pages（备选）
 
 1. 在腾讯云控制台搜索进入 **EdgeOne Pages**。
-2. 选择「导入 Git 仓库」，授权并选择 `Binkay99/color-hunter-pro`（或你自己的 fork）。
+2. 选择「导入 Git 仓库」，授权并选择 `binkay1217-create/color-hunter-pro`（或你自己的 fork）。
 3. 构建配置：框架选 Vite / 自定义；构建命令 `npm run build`；输出目录 `dist`；Node 版本选 22。
 4. 部署完成后使用平台提供的默认域名访问；后续每次 push 自动构建发布。自定义域名、计费与可用地域以 EdgeOne 控制台说明为准。
 
@@ -186,7 +186,7 @@ npm run deploy:tcb -- -e <环境ID>
 
 ## 重要：更换访问域名后需要同步修改的地方
 
-当前分享元信息里的绝对地址指向 GitHub Pages 预览站（`https://binkay99.github.io/color-hunter-pro/`）。当你在腾讯云获得新域名后，请把它统一替换为 `https://你的域名/`（末尾保留 `/`）：
+当前分享元信息里的绝对地址指向 GitHub Pages 预览站（`https://binkay1217-create.github.io/color-hunter-pro/`）。当你在腾讯云获得新域名后，请把它统一替换为 `https://你的域名/`（末尾保留 `/`）：
 
 | 文件 | 需要修改的内容 |
 | --- | --- |
@@ -230,7 +230,7 @@ npm run deploy:tcb -- -e <环境ID>
 - **已实际部署成功**：2026-12-31 已通过 `npm run deploy:tcb -- -e binkay-d2gwdlq5lfe47dfb6 --verify` 将 15 个文件上传至 CloudBase 环境 `binkay-d2gwdlq5lfe47dfb6`（上海地域，体验版，有效期至 2027-06-30），`tcb hosting detail` 显示 Status: Online，默认首页 `index.html`。
 - **线上验证**：默认域名 <https://binkay-d2gwdlq5lfe47dfb6-1590255838.tcloudbaseapp.com/> 首次访问会出现腾讯云“页面访问提示”，点击「确定访问」后游戏首页与完整闯关流程实测正常（进入第 2 关并计分，资源无异常）；该提示是腾讯云默认域名策略，不是站点故障。
 - **尚未完成**：绑定自定义域名与 HTTPS（需要你提供一个已完成 ICP 备案的域名，并在控制台完成域名归属验证与 CNAME 解析）。绑定后可彻底去掉提示页；把域名告诉我，我可以协助修改站点内绝对地址并重新部署。
-- **当前可长期使用的免费地址**：GitHub Pages 预览站 <https://binkay99.github.io/color-hunter-pro/>（无提示页）。
+- **当前可长期使用的免费地址**：GitHub Pages 预览站 <https://binkay1217-create.github.io/color-hunter-pro/>（无提示页）。
 - 复核命令：
   ```bat
   tcb hosting detail -e binkay-d2gwdlq5lfe47dfb6
