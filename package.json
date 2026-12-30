@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "description": "找色差 PRO（Color Hunter PRO）— 暗黑科技风手机端找色差休闲竞技小游戏",
+  "engines": {
+    "node": "22.x"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host",

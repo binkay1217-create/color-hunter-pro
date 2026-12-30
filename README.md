@@ -72,6 +72,18 @@ npm run site:set-url -- https://你的子域名/   # 切换站点对外地址（
 - **手动部署到其他静态托管**（腾讯云 COS / EdgeOne、Cloudflare Pages、Netlify、Vercel 等）：上传整个 `dist/` 目录即可；站点使用 hash 路由（`#/...`），无需服务器重写规则。
 - `public/` 中的 `manifest.webmanifest`、`og-cover.png`、`robots.txt`、`sitemap.xml`、`404.html` 会原样复制进 `dist/`；若更换域名，请同步修改 `index.html` 中 `og:url / og:image / canonical` 与 `robots.txt`、`sitemap.xml` 内的绝对地址。
 
+### 部署到 Vercel（免备案，推荐）
+
+仓库已内置 `vercel.json`（Vite 框架、`npm run build`、输出 `dist`）并在 `package.json` 声明 Node 22.x，可直接被 Vercel 识别：
+
+1. 打开 <https://vercel.com/new>，用 GitHub 登录并授权访问 `binkay1217-create/color-hunter-pro`，点击 **Import**。
+2. 构建设置保持默认即可（Framework: Vite；Build Command: `npm run build`；Output Directory: `dist`；无需环境变量），点击 **Deploy**。
+3. 部署完成后进入项目 → **Settings → Domains** → 添加 `game.binkay.cn`。
+4. 按 Vercel 页面提示到域名 DNS 面板添加 CNAME 记录（主机记录 `game`，记录值粘贴 Vercel 给出的目标），等待 DNS 生效，Vercel 会自动签发 HTTPS 证书。
+5. 域名可访问后，执行 `npm run site:set-url -- https://game.binkay.cn/` → `npm run build` → 提交并 `git push`，Vercel 会自动重新部署（也可让 AI 助手代为完成）。
+
+说明：`game.binkay.cn` 子域没有 CAA 限制；原有的 `binkay.cn` / `www` 记录指向现有 Vercel 项目，保持不动即可。Vercel 服务在境外，不需要 ICP 备案；个人非商业用途可用 Hobby 免费套餐（额度与条款以 Vercel 官网为准）。
+
 构建体积（v1.0.0）：
 
 | 文件 | 原始大小 | gzip |
