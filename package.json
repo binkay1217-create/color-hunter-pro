@@ -10,7 +10,8 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "node tests/e2e/run.mjs"
+    "test:e2e": "node tests/e2e/run.mjs",
+    "deploy:tcb": "node scripts/deploy-cloudbase.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1",

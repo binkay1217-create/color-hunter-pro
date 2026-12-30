@@ -7,7 +7,7 @@
 - **网址**：<https://binkay99.github.io/color-hunter-pro/>
 - **托管方式**：GitHub Pages（公开仓库 [`Binkay99/color-hunter-pro`](https://github.com/Binkay99/color-hunter-pro)），免费、自动 HTTPS，适合直接分享给朋友或用手机打开。
 - **自动部署**：推送到 `main` 后，GitHub Actions 会依次执行 `npm ci` → 单元测试 → `npm run build` → 发布 `dist/` 到 Pages，配置见 `.github/workflows/deploy-pages.yml`。
-- 国内访问 `github.io` 的速度可能不稳定；如需更稳的国内访问或绑定自有域名，可按 `docs/KNOWN_ISSUES.md` 与第 2 节说明迁移到其他静态托管（构建产物 `dist/` 可直接部署）。
+- 国内访问 `github.io` 的速度可能不稳定；如需更稳的国内访问或绑定自有域名，可按 **[docs/DEPLOY_TENCENT.md](docs/DEPLOY_TENCENT.md)** 迁移到腾讯云（CloudBase 静态网站托管 / COS + CDN / EdgeOne Pages），构建产物 `dist/` 可直接部署，项目内置 `npm run deploy:tcb` 一键部署脚本。
 
 - **版本**：v1.0.0
 - **技术栈**：原生 JavaScript（ES Modules）+ Canvas 2D + CSS3 + Vite + Web Audio API + LocalStorage
@@ -54,6 +54,7 @@ npm run build        # 生产构建，输出到 dist/
 npm run preview      # 本地预览生产构建，默认 http://localhost:4173
 npm test             # 单元测试（Vitest，131 项）
 npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Chrome/Edge）
+npm run deploy:tcb -- -e <环境ID>   # 部署到腾讯云 CloudBase 静态网站托管（需先 tcb login，详见 docs/DEPLOY_TENCENT.md）
 ```
 
 > 端到端测试可用环境变量指定浏览器：`CHROME_PATH="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm run test:e2e`。
@@ -63,6 +64,7 @@ npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Ch
 `npm run build` 后直接部署 `dist/` 静态目录即可。`vite.config.js` 使用 `base: './'`，产物使用相对路径，可部署在任意子路径下。
 
 - **当前线上站点**：GitHub Pages（`main` 分支推送自动部署），网址 <https://binkay99.github.io/color-hunter-pro/>。
+- **腾讯云部署**：见 **[docs/DEPLOY_TENCENT.md](docs/DEPLOY_TENCENT.md)**（CloudBase 控制台步骤 + `npm run deploy:tcb -- -e <环境ID>` 脚本；COS + CDN 需要已备案域名；另附 EdgeOne Pages 备选）。仓库根目录的 `release/color-hunter-pro-v1.0.0-dist.zip`（本地生成，不入库）为同一份 `dist/` 的压缩备份。
 - **手动部署到其他静态托管**（腾讯云 COS / EdgeOne、Cloudflare Pages、Netlify、Vercel 等）：上传整个 `dist/` 目录即可；站点使用 hash 路由（`#/...`），无需服务器重写规则。
 - `public/` 中的 `manifest.webmanifest`、`og-cover.png`、`robots.txt`、`sitemap.xml`、`404.html` 会原样复制进 `dist/`；若更换域名，请同步修改 `index.html` 中 `og:url / og:image / canonical` 与 `robots.txt`、`sitemap.xml` 内的绝对地址。
 
@@ -86,6 +88,7 @@ npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Ch
 ├── package.json / package-lock.json
 ├── vite.config.js              Vite + Vitest 配置（base: './'）
 ├── .github/workflows/          GitHub Actions：测试 → 构建 → 发布 GitHub Pages
+├── scripts/deploy-cloudbase.mjs  腾讯云 CloudBase 静态托管部署脚本（npm run deploy:tcb）
 ├── public/                     favicon、SVG/PNG 图标、manifest、og-cover、robots、sitemap、404
 ├── src/
 │   ├── main.js                 组装依赖并启动 App
@@ -128,7 +131,8 @@ npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Ch
 ├── tests/
 │   ├── unit/                   11 个测试文件、131 项单元测试
 │   └── e2e/run.mjs             端到端测试（Playwright 驱动真实 Chrome/Edge）
-├── docs/                       测试报告、已知问题
+├── docs/                       测试报告、已知问题、腾讯云部署指南
+├── release/                    本地打包的 dist 压缩包（.gitignore 忽略）
 ├── CHANGELOG.md
 └── README.md
 ```
