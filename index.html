@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="neon" data-motion="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#04060d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="找色差 PRO（Color Hunter PRO）——暗黑科技风观察力挑战小游戏。四种模式、每日同题挑战、段位与成就，全部成绩仅保存在本机。" />
+    <meta name="format-detection" content="telephone=no, email=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="找色差 PRO" />
+    <title>找色差 PRO · Color Hunter PRO</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+    <style>
+      /* 首屏内联样式：脚本加载前就呈现暗色底，避免白屏闪烁 */
+      html,
+      body {
+        margin: 0;
+        background: #04060d;
+        color: #c9d4ec;
+      }
+      .boot {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        letter-spacing: 0.08em;
+        color: #8b9abc;
+      }
+      .boot img {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+      }
+      .boot-error {
+        max-width: 320px;
+        padding: 24px;
+        text-align: center;
+        line-height: 1.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot">
+        <img src="./favicon.svg" alt="找色差 PRO" />
+        <span>找色差 PRO 加载中…</span>
+      </div>
+    </div>
+    <noscript>
+      <div class="boot boot-error">需要启用 JavaScript 才能运行「找色差 PRO」，请在浏览器设置中开启后刷新页面。</div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

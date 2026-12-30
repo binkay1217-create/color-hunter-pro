@@ -1,0 +1,20 @@
+{
+  "name": "color-hunter-pro",
+  "private": true,
+  "version": "1.0.0",
+  "description": "找色差 PRO（Color Hunter PRO）— 暗黑科技风手机端找色差休闲竞技小游戏",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node tests/e2e/run.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
