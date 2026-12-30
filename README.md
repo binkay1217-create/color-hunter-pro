@@ -7,7 +7,7 @@
 - **免提示网址**：<https://binkay1217-create.github.io/color-hunter-pro/>
 - **腾讯云 CloudBase 地址（已部署，测试阶段）**：<https://binkay-d2gwdlq5lfe47dfb6-1590255838.tcloudbaseapp.com/> —— 受腾讯云默认域名策略限制，首次打开需先点击腾讯云的「确定访问」，之后正常游玩；绑定已备案自定义域名后可去掉该提示，见 [docs/DEPLOY_TENCENT.md](docs/DEPLOY_TENCENT.md)。
 - **托管方式**：GitHub Pages（公开仓库 [`binkay1217-create/color-hunter-pro`](https://github.com/binkay1217-create/color-hunter-pro)），免费、自动 HTTPS，适合直接分享给朋友或用手机打开。
-- **自动部署**：推送到 `main` 后，GitHub Actions 会依次执行 `npm ci` → 单元测试 → `npm run build` → 发布 `dist/` 到 Pages，配置见 `.github/workflows/deploy-pages.yml`。
+- **发布方式**：`npm run build` 后执行 `npm run deploy:pages`，脚本会把 `dist/` 推送到 `gh-pages` 分支，由 GitHub Pages 直接发布（不依赖 GitHub Actions 队列，通常 30–90 秒生效）。
 - 国内访问 `github.io` 的速度可能不稳定；如需更稳的国内访问或绑定自有域名，可按 **[docs/DEPLOY_TENCENT.md](docs/DEPLOY_TENCENT.md)** 迁移到腾讯云（CloudBase 静态网站托管 / COS + CDN / EdgeOne Pages），构建产物 `dist/` 可直接部署，项目内置 `npm run deploy:tcb` 一键部署脚本。
 
 - **版本**：v1.0.0
@@ -56,6 +56,7 @@ npm run preview      # 本地预览生产构建，默认 http://localhost:4173
 npm test             # 单元测试（Vitest，131 项）
 npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Chrome/Edge）
 npm run deploy:tcb -- -e <环境ID>   # 部署到腾讯云 CloudBase 静态网站托管（需先 tcb login，详见 docs/DEPLOY_TENCENT.md）
+npm run deploy:pages # 发布到 GitHub Pages（需要先 npm run build；推送 dist/ 到 gh-pages 分支）
 ```
 
 > 端到端测试可用环境变量指定浏览器：`CHROME_PATH="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm run test:e2e`。
@@ -64,7 +65,7 @@ npm run deploy:tcb -- -e <环境ID>   # 部署到腾讯云 CloudBase 静态网�
 
 `npm run build` 后直接部署 `dist/` 静态目录即可。`vite.config.js` 使用 `base: './'`，产物使用相对路径，可部署在任意子路径下。
 
-- **当前线上站点**：GitHub Pages（`main` 分支推送自动部署），网址 <https://binkay1217-create.github.io/color-hunter-pro/>。
+- **当前线上站点**：GitHub Pages（从 `gh-pages` 分支发布，`npm run deploy:pages` 更新），网址 <https://binkay1217-create.github.io/color-hunter-pro/>。
 - **腾讯云 CloudBase（已部署）**：环境 `binkay-d2gwdlq5lfe47dfb6`（上海，体验版），默认域名 <https://binkay-d2gwdlq5lfe47dfb6-1590255838.tcloudbaseapp.com/>。受腾讯云默认域名安全策略影响，首次访问需先点击腾讯云“页面访问提示”里的「确定访问」（约 8 小时有效），仅适合测试；绑定已 ICP 备案的自定义域名后即可去除提示。详见 **[docs/DEPLOY_TENCENT.md](docs/DEPLOY_TENCENT.md)**（含实测记录、控制台步骤、`npm run deploy:tcb -- -e <环境ID>` 脚本、COS + CDN 与 EdgeOne Pages 备选）。
 - 仓库根目录的 `release/color-hunter-pro-v1.0.0-dist.zip`（本地生成，不入库）为同一份 `dist/` 的压缩备份。
 - **手动部署到其他静态托管**（腾讯云 COS / EdgeOne、Cloudflare Pages、Netlify、Vercel 等）：上传整个 `dist/` 目录即可；站点使用 hash 路由（`#/...`），无需服务器重写规则。
@@ -89,8 +90,9 @@ npm run deploy:tcb -- -e <环境ID>   # 部署到腾讯云 CloudBase 静态网�
 ├── index.html                  入口 HTML（内联首屏样式、OG 分享元信息、加载失败兜底）
 ├── package.json / package-lock.json
 ├── vite.config.js              Vite + Vitest 配置（base: './'）
-├── .github/workflows/          GitHub Actions：测试 → 构建 → 发布 GitHub Pages
-├── scripts/deploy-cloudbase.mjs  腾讯云 CloudBase 静态托管部署脚本（npm run deploy:tcb）
+├── scripts/
+│   ├── deploy-cloudbase.mjs    腾讯云 CloudBase 静态托管部署脚本（npm run deploy:tcb）
+│   └── deploy-pages.mjs        GitHub Pages 发布脚本：推送 dist/ 到 gh-pages 分支（npm run deploy:pages）
 ├── public/                     favicon、SVG/PNG 图标、manifest、og-cover、robots、sitemap、404
 ├── src/
 │   ├── main.js                 组装依赖并启动 App

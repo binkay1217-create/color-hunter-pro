@@ -179,7 +179,7 @@ npm run deploy:tcb -- -e <环境ID>
 ### 第 4 步：更新站内地址并重新部署
 
 1. 把 `index.html` 中 `canonical / og:url / og:image / twitter:image`、`public/robots.txt` 的 `Sitemap`、`public/sitemap.xml` 的 `<loc>` 统一替换为 `https://game.你的域名/`；若绑定的是根域名，同时把 `public/404.html` 的跳转前缀改为 `/`。
-2. 重新执行 `npm run build` 并部署（CloudBase：`npm run deploy:tcb -- -e binkay-d2gwdlq5lfe47dfb6`；GitHub Pages 可 `git push`）。
+2. 重新执行 `npm run build` 并部署（CloudBase：`npm run deploy:tcb -- -e binkay-d2gwdlq5lfe47dfb6`；GitHub Pages：`npm run deploy:pages`）。
 3. 用手机（Wi-Fi 与蜂窝网络）无痕窗口打开新域名，按”上线验收清单“逐项确认。
 
 > 拿到域名后可以直接告诉我，我可以帮你完成第 4 步的站内地址替换、重新构建和部署。

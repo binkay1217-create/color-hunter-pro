@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "node tests/e2e/run.mjs",
-    "deploy:tcb": "node scripts/deploy-cloudbase.mjs"
+    "deploy:tcb": "node scripts/deploy-cloudbase.mjs",
+    "deploy:pages": "node scripts/deploy-pages.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1",
