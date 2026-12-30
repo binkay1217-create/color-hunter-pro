@@ -1284,6 +1284,12 @@
   animation: pop-in 0.36s var(--ease-spring) both;
 }
 
+.result__no-record {
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
 .result__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

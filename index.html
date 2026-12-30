@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-title" content="找色差 PRO" />
     <title>找色差 PRO · Color Hunter PRO</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <style>
       /* 首屏内联样式：脚本加载前就呈现暗色底，避免白屏闪烁 */
       html,
@@ -60,6 +60,20 @@
     <noscript>
       <div class="boot boot-error">需要启用 JavaScript 才能运行「找色差 PRO」，请在浏览器设置中开启后刷新页面。</div>
     </noscript>
+    <script>
+      // 资源加载失败兜底：脚本若在 12 秒内仍未完成启动，给出可见提示与重试入口
+      window.setTimeout(function () {
+        if (window.__COLOR_HUNTER__) return;
+        var boot = document.querySelector('#app .boot');
+        if (!boot) return;
+        boot.classList.add('boot-error');
+        boot.innerHTML =
+          '<img src="./favicon.svg" alt="找色差 PRO" />' +
+          '<strong>资源加载超时</strong>' +
+          '<span>请检查网络连接后点击重试；若仍无法加载，请尝试刷新页面或更换浏览器。</span>' +
+          '<button type="button" onclick="location.reload()" style="margin-top:6px;padding:10px 22px;border-radius:12px;border:0;background:#3d8bff;color:#03101f;font-weight:700;font-size:14px;">重新加载</button>';
+      }, 12000);
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

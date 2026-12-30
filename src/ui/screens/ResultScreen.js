@@ -176,7 +176,7 @@ export class ResultScreen {
         <section class="result__score-card" aria-label="最终得分">
           <div class="result__score-label">最 终 得 分</div>
           <div class="result__score"><span data-hud="result-score">${formatScore(session.score)}</span><small>分</small></div>
-          ${badgesHtml ? `<div class="result__records">${badgesHtml}</div>` : ''}
+          ${badgesHtml ? `<div class="result__records">${badgesHtml}</div>` : progress ? '<div class="result__records"><span class="result__no-record">本局未刷新历史纪录</span></div>' : ''}
         </section>
 
         <section class="result__stats" aria-label="本局数据">
