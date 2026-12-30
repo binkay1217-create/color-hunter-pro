@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://binkay99.github.io/color-hunter-pro/sitemap.xml

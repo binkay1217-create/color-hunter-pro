@@ -2,6 +2,13 @@
 
 > 暗黑科技风手机端找色差休闲竞技小游戏 —— 在几乎相同的色块中，找到唯一不同的那一个。
 
+## 在线体验（免费托管）
+
+- **网址**：<https://binkay99.github.io/color-hunter-pro/>
+- **托管方式**：GitHub Pages（公开仓库 [`Binkay99/color-hunter-pro`](https://github.com/Binkay99/color-hunter-pro)），免费、自动 HTTPS，适合直接分享给朋友或用手机打开。
+- **自动部署**：推送到 `main` 后，GitHub Actions 会依次执行 `npm ci` → 单元测试 → `npm run build` → 发布 `dist/` 到 Pages，配置见 `.github/workflows/deploy-pages.yml`。
+- 国内访问 `github.io` 的速度可能不稳定；如需更稳的国内访问或绑定自有域名，可按 `docs/KNOWN_ISSUES.md` 与第 2 节说明迁移到其他静态托管（构建产物 `dist/` 可直接部署）。
+
 - **版本**：v1.0.0
 - **技术栈**：原生 JavaScript（ES Modules）+ Canvas 2D + CSS3 + Vite + Web Audio API + LocalStorage
 - **运行时依赖**：**0 个**（打包产物不包含任何第三方运行时库）
@@ -55,6 +62,10 @@ npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Ch
 
 `npm run build` 后直接部署 `dist/` 静态目录即可。`vite.config.js` 使用 `base: './'`，产物使用相对路径，可部署在任意子路径下。
 
+- **当前线上站点**：GitHub Pages（`main` 分支推送自动部署），网址 <https://binkay99.github.io/color-hunter-pro/>。
+- **手动部署到其他静态托管**（腾讯云 COS / EdgeOne、Cloudflare Pages、Netlify、Vercel 等）：上传整个 `dist/` 目录即可；站点使用 hash 路由（`#/...`），无需服务器重写规则。
+- `public/` 中的 `manifest.webmanifest`、`og-cover.png`、`robots.txt`、`sitemap.xml`、`404.html` 会原样复制进 `dist/`；若更换域名，请同步修改 `index.html` 中 `og:url / og:image / canonical` 与 `robots.txt`、`sitemap.xml` 内的绝对地址。
+
 构建体积（v1.0.0）：
 
 | 文件 | 原始大小 | gzip |
@@ -71,10 +82,11 @@ npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Ch
 
 ```
 找色差PRO/
-├── index.html                  入口 HTML（内联首屏样式与加载失败兜底）
+├── index.html                  入口 HTML（内联首屏样式、OG 分享元信息、加载失败兜底）
 ├── package.json / package-lock.json
 ├── vite.config.js              Vite + Vitest 配置（base: './'）
-├── public/                     favicon、SVG/PNG 图标、资源占位说明
+├── .github/workflows/          GitHub Actions：测试 → 构建 → 发布 GitHub Pages
+├── public/                     favicon、SVG/PNG 图标、manifest、og-cover、robots、sitemap、404
 ├── src/
 │   ├── main.js                 组装依赖并启动 App
 │   ├── core/                   与 DOM 无关的核心逻辑

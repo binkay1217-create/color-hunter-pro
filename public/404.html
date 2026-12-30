@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04060d" />
+    <meta name="robots" content="noindex" />
+    <title>页面走丢了 · 找色差 PRO</title>
+    <!-- 本游戏为单页应用，所有页面都在站点根目录；未知路径自动回到首页 -->
+    <meta http-equiv="refresh" content="0; url=/color-hunter-pro/" />
+    <style>
+      html, body { margin: 0; min-height: 100vh; background: #04060d; color: #c9d4ec; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      body { display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; text-align: center; }
+      a { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 14px; background: linear-gradient(135deg, #56a2ff, #2fd8ff); color: #03101f; font-weight: 700; text-decoration: none; }
+      p { color: #8b9abc; font-size: 14px; line-height: 1.7; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1 style="font-size: 22px; margin: 0 0 8px">页面走丢了</h1>
+      <p>正在带你回到「找色差 PRO」首页…</p>
+      <a href="/color-hunter-pro/">返回首页</a>
+    </div>
+    <script>
+      // 兼容自定义域名 / 本地预览：回到站点根目录
+      try {
+        var p = location.pathname;
+        var i = p.indexOf('/color-hunter-pro');
+        location.replace((i >= 0 ? p.slice(0, i + '/color-hunter-pro'.length) : '') + '/' + location.hash);
+      } catch (e) {}
+    </script>
+  </body>
+</html>

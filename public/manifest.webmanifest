@@ -1,0 +1,28 @@
+{
+  "name": "找色差 PRO · Color Hunter PRO",
+  "short_name": "找色差PRO",
+  "description": "暗黑科技风观察力挑战小游戏：在几乎相同的色块中，找到唯一不同的那一个。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04060d",
+  "theme_color": "#04060d",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
