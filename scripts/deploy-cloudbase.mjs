@@ -112,15 +112,19 @@ function main() {
 
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const files = walkFiles(distDir);
-  const bytes = files.reduce((sum, f) => sum + fs.statSync(path.join(distDir, f)).size, 0);
-  const hasIndexAtRoot = files.includes('index.html');
-  const hasAssets = files.some((f) => f.replace(/\\/g, '/').startsWith('assets/'));
+  // CloudBase 静态托管不上传点文件（如 GitHub Pages 专用的 .nojekyll），
+  // 直接忽略它们，避免 `--verify` 校验时报 missing。
+  const dotFiles = files.filter((f) => path.basename(f).startsWith('.'));
+  const uploadFiles = files.filter((f) => !path.basename(f).startsWith('.'));
+  const bytes = uploadFiles.reduce((sum, f) => sum + fs.statSync(path.join(distDir, f)).size, 0);
+  const hasIndexAtRoot = uploadFiles.includes('index.html');
+  const hasAssets = uploadFiles.some((f) => f.replace(/\\/g, '/').startsWith('assets/'));
 
   console.log('找色差 PRO · 腾讯云 CloudBase 静态托管部署');
   console.log(`  版本      : v${pkg.version}`);
   console.log(`  上传目录  : ${distDir}`);
   console.log(`  目标环境  : ${opts.env}`);
-  console.log(`  文件数量  : ${files.length} 个，共 ${(bytes / 1024).toFixed(1)} kB`);
+  console.log(`  文件数量  : ${uploadFiles.length} 个，共 ${(bytes / 1024).toFixed(1)} kB${dotFiles.length ? `（忽略点文件：${dotFiles.join(', ')}）` : ''}`);
   if (!hasIndexAtRoot || !hasAssets) {
     console.error('✗ 构建产物结构异常：根目录应包含 index.html 与 assets/，请重新执行 npm run build。');
     return 1;
@@ -129,11 +133,13 @@ function main() {
 
   const useLocalTcb = hasCommand('tcb') || hasCommand('cloudbase');
   const cli = hasCommand('tcb') ? 'tcb' : hasCommand('cloudbase') ? 'cloudbase' : null;
+  const ignoreArg = dotFiles.length ? ` --ignore ${quote(dotFiles.join(','))}` : '';
+  const extraArgs = `${ignoreArg}${opts.extra.map((a) => ` ${quote(a)}`).join('')}`;
   let command;
   if (cli) {
-    command = `${quote(cli)} hosting deploy ${quote(distDir)} -e ${quote(opts.env)}${opts.extra.map((a) => ` ${quote(a)}`).join('')}`;
+    command = `${quote(cli)} hosting deploy ${quote(distDir)} -e ${quote(opts.env)}${extraArgs}`;
   } else {
-    command = `npx --yes @cloudbase/cli hosting deploy ${quote(distDir)} -e ${quote(opts.env)}${opts.extra.map((a) => ` ${quote(a)}`).join('')}`;
+    command = `npx --yes @cloudbase/cli hosting deploy ${quote(distDir)} -e ${quote(opts.env)}${extraArgs}`;
   }
 
   if (opts.dryRun) {
