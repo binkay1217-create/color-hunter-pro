@@ -184,6 +184,24 @@ npm run deploy:tcb -- -e <环境ID>
 
 > 拿到域名后可以直接告诉我，我可以帮你完成第 4 步的站内地址替换、重新构建和部署。
 
+### 已有域名时：把游戏挂到子域名的最短路径
+
+假设你的域名是 `example.com`，想用 `game.example.com` 访问游戏：
+
+1. **前提检查**：上海地域要求该域名已完成 ICP 备案（备案主体与域名持有人一致）；如果域名备案在阿里云等其他服务商，通常需要先在腾讯云办理「新增接入」备案；未备案域名无法绑定上海环境的自定义域名（可改用境外地域环境或继续用 GitHub Pages）。
+2. **CloudBase 添加域名**：云开发控制台 → 环境 `binkay-d2gwdlq5lfe47dfb6` → 静态网站托管 → 自定义域名 → 添加域名，填写 `game.example.com`。
+3. **域名归属验证**：按页面提示在 DNS 添加 TXT 记录（或上传验证文件）；验证通过后页面会给出 **CNAME 目标值**（以控制台为准）。
+4. **DNS 添加 CNAME**：在域名解析服务商处添加记录 —— 主机记录 `game`，类型 `CNAME`，记录值粘贴上一步的目标，TTL 默认即可。
+5. **HTTPS**：在自定义域名页面申请 / 上传 SSL 证书（可用腾讯云免费证书），开启强制 HTTPS，等待约 5–10 分钟生效。
+6. **更新站内地址并部署**（项目已内置脚本，一条命令）：
+   ```bat
+   npm run site:set-url -- https://game.example.com/
+   npm run build
+   npm run deploy:tcb -- -e binkay-d2gwdlq5lfe47dfb6
+   ```
+   `site:set-url` 会同步更新 `index.html`（canonical / og:url / og:image / twitter:image）、`public/robots.txt`、`public/sitemap.xml`；`404.html` 会自动识别根域名或子路径，无需手动修改。
+7. **验证**：手机 / 电脑打开 `https://game.example.com/`，应直接进入游戏且无「页面访问提示」；分享链接卡片封面应显示 `https://game.example.com/og-cover.png`。
+
 ## 重要：更换访问域名后需要同步修改的地方
 
 当前分享元信息里的绝对地址指向 GitHub Pages 预览站（`https://binkay1217-create.github.io/color-hunter-pro/`）。当你在腾讯云获得新域名后，请把它统一替换为 `https://你的域名/`（末尾保留 `/`）：

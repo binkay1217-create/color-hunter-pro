@@ -6,8 +6,6 @@
     <meta name="theme-color" content="#04060d" />
     <meta name="robots" content="noindex" />
     <title>页面走丢了 · 找色差 PRO</title>
-    <!-- 本游戏为单页应用，所有页面都在站点根目录；未知路径自动回到首页 -->
-    <meta http-equiv="refresh" content="0; url=/color-hunter-pro/" />
     <style>
       html, body { margin: 0; min-height: 100vh; background: #04060d; color: #c9d4ec; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
       body { display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; text-align: center; }
@@ -19,15 +17,22 @@
     <div>
       <h1 style="font-size: 22px; margin: 0 0 8px">页面走丢了</h1>
       <p>正在带你回到「找色差 PRO」首页…</p>
-      <a href="/color-hunter-pro/">返回首页</a>
+      <a id="home-link" href="./">返回首页</a>
     </div>
     <script>
-      // 兼容自定义域名 / 本地预览：回到站点根目录
-      try {
-        var p = location.pathname;
-        var i = p.indexOf('/color-hunter-pro');
-        location.replace((i >= 0 ? p.slice(0, i + '/color-hunter-pro'.length) : '') + '/' + location.hash);
-      } catch (e) {}
+      // 自动识别部署根路径：自定义域名根目录 → /；GitHub Pages 项目路径 → /color-hunter-pro/
+      // 本站使用 hash 路由，任何未知路径都直接回到首页。
+      (function () {
+        try {
+          var p = location.pathname;
+          var marker = '/color-hunter-pro';
+          var i = p.indexOf(marker);
+          var base = i >= 0 ? p.slice(0, i + marker.length) + '/' : '/';
+          var link = document.getElementById('home-link');
+          if (link) link.setAttribute('href', base + location.hash);
+          location.replace(base + location.hash);
+        } catch (e) {}
+      })();
     </script>
   </body>
 </html>

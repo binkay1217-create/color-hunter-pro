@@ -57,6 +57,7 @@ npm test             # 单元测试（Vitest，131 项）
 npm run test:e2e     # 端到端测试（自动构建 + vite preview + 本机 Chrome/Edge）
 npm run deploy:tcb -- -e <环境ID>   # 部署到腾讯云 CloudBase 静态网站托管（需先 tcb login，详见 docs/DEPLOY_TENCENT.md）
 npm run deploy:pages # 发布到 GitHub Pages（需要先 npm run build；推送 dist/ 到 gh-pages 分支）
+npm run site:set-url -- https://你的子域名/   # 切换站点对外地址（canonical / 分享图 / sitemap）后再重新构建部署
 ```
 
 > 端到端测试可用环境变量指定浏览器：`CHROME_PATH="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm run test:e2e`。
