@@ -1,0 +1,109 @@
+/* ==========================================================================
+   找色差 PRO · 设计令牌（Dark Tech）
+   主题只影响界面强调色，不影响游戏内方块颜色。
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg-0: #04060d;
+  --bg-1: #070b16;
+  --bg-2: #0c1326;
+
+  --surface: rgba(17, 26, 48, 0.72);
+  --surface-solid: #101a30;
+  --surface-2: rgba(26, 38, 70, 0.66);
+  --surface-3: rgba(36, 52, 92, 0.75);
+
+  --line: rgba(126, 160, 255, 0.14);
+  --line-strong: rgba(126, 160, 255, 0.3);
+
+  --text-0: #f4f7ff;
+  --text-1: #c9d4ec;
+  --text-2: #8b9abc;
+  --text-3: #5d6b8c;
+
+  --ok: #3dffa8;
+  --ok-soft: rgba(61, 255, 168, 0.12);
+  --ok-line: rgba(61, 255, 168, 0.36);
+
+  --warn: #ffc247;
+  --warn-soft: rgba(255, 194, 71, 0.13);
+  --warn-line: rgba(255, 194, 71, 0.38);
+
+  --danger: #ff4d6d;
+  --danger-soft: rgba(255, 77, 109, 0.13);
+  --danger-line: rgba(255, 77, 109, 0.4);
+
+  --purple: #a26bff;
+  --purple-2: #d78bff;
+  --purple-soft: rgba(162, 107, 255, 0.15);
+  --purple-line: rgba(162, 107, 255, 0.42);
+
+  --c-blue: #4d9bff;
+  --c-cyan: #2fd8ff;
+  --c-amber: #ffb547;
+  --c-magenta: #ff5fa2;
+  --c-violet: #a26bff;
+  --c-green: #3dffa8;
+  --c-red: #ff4d6d;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.38);
+  --shadow-accent: 0 12px 34px var(--accent-glow);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --font-ui: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Segoe UI',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-num: 'SF Mono', 'JetBrains Mono', 'Cascadia Mono', 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 默认主题：电光蓝 */
+  --accent: #3d8bff;
+  --accent-2: #2fd8ff;
+  --accent-strong: #6fb1ff;
+  --on-accent: #03101f;
+  --accent-soft: rgba(61, 139, 255, 0.14);
+  --accent-line: rgba(61, 139, 255, 0.38);
+  --accent-glow: rgba(47, 150, 255, 0.4);
+  --grad-accent: linear-gradient(135deg, #56a2ff 0%, #2fd8ff 100%);
+  --grad-accent-soft: linear-gradient(135deg, rgba(61, 139, 255, 0.22), rgba(47, 216, 255, 0.08));
+  --name-gradient: linear-gradient(120deg, #ffffff 10%, #8fd3ff 55%, #2fd8ff 100%);
+}
+
+[data-theme='violet'] {
+  --accent: #9b6bff;
+  --accent-2: #e06bff;
+  --accent-strong: #bfa0ff;
+  --on-accent: #0f0322;
+  --accent-soft: rgba(155, 107, 255, 0.16);
+  --accent-line: rgba(155, 107, 255, 0.42);
+  --accent-glow: rgba(155, 107, 255, 0.4);
+  --grad-accent: linear-gradient(135deg, #a784ff 0%, #e06bff 100%);
+  --grad-accent-soft: linear-gradient(135deg, rgba(155, 107, 255, 0.24), rgba(224, 107, 255, 0.08));
+  --name-gradient: linear-gradient(120deg, #ffffff 10%, #d7c4ff 55%, #e06bff 100%);
+}
+
+[data-theme='emerald'] {
+  --accent: #1fd6a0;
+  --accent-2: #86ffc4;
+  --accent-strong: #69f0c2;
+  --on-accent: #02170f;
+  --accent-soft: rgba(31, 214, 160, 0.14);
+  --accent-line: rgba(31, 214, 160, 0.4);
+  --accent-glow: rgba(31, 214, 160, 0.36);
+  --grad-accent: linear-gradient(135deg, #34e3b0 0%, #a4ffbc 100%);
+  --grad-accent-soft: linear-gradient(135deg, rgba(31, 214, 160, 0.22), rgba(134, 255, 196, 0.07));
+  --name-gradient: linear-gradient(120deg, #ffffff 10%, #b9ffe1 55%, #5cf2bd 100%);
+}
